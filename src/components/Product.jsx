@@ -1,104 +1,70 @@
+import React from 'react'
+import { MdDelete, MdEdit } from "react-icons/md";
+import { Link } from 'react-router-dom';
 
-import React from "react";
-import { MdDelete, MdEdit, MdArrowOutward } from "react-icons/md";
-import { Link } from "react-router-dom";
-import '../App.css';
-
-const Product = ({
-  id,
-  nom,
-  description,
-  catégorie,
-  prix,
-  deleteItem,
-}) => {
-  const shortName = nom
-    ? nom.split(" ").slice(0, 5).join(" ")
-    : "Unnamed Product";
-
-  const shortDescription = description
-    ? description.split(" ").slice(0, 22).join(" ")
-    : "No description available.";
-
+const Product = ({ id, nom, description, catégorie, prix, deleteItem }) => {
   return (
     <div className="col">
-      <article className="product-card" id={id}>
-
-        <div className="product-card-top">
-          <span className="product-category">
-            {catégorie || "General"}
-          </span>
-
-          <span className="product-id">
-            #{id}
-          </span>
+      <div
+        className="card mb-4 rounded-3 shadow-sm border-primary product-card"
+        id={id}
+      >
+        <div className="card-header py-3 text-bg-primary border-primary">
+          {/* <Link to={"/products-detaile/"+id}> */}
+          <Link to={`/products-detaile/${id}`}>
+            <h4 className="my-0 fw-normal text-white">
+              {nom.split(" ").slice(0, 5).join(" ")}
+            </h4>
+          </Link>
         </div>
-
-        <div className="product-card-body">
+        <div className="card-body">
+          <h1 className="card-title pricing-card-title">
+            ${prix}
+            <small className="text-body-secondary fw-light">/mo</small>
+          </h1>
+          <p>{description.split(" ").slice(0, 20).join(" ")}</p>
+          <h4>{catégorie}</h4>
+        </div>
+        <div className="card-footer">
+          <button
+            type="button"
+            className=" btn btn-danger text-white rounded rounded-circle action-icon"
+            onClick={() => deleteItem(id)}
+          >
+            <MdDelete />
+          </button>
 
           <Link
-            to={`/products-detaile/${id}`}
-            className="product-title-link"
+            to={`/add-product/${id}`}
+            type="button"
+            className=" btn btn-warning text-white rounded rounded-circle ms-3 action-icon"
           >
-            <h3 className="product-title">
-              {shortName}
-              <MdArrowOutward className="product-link-icon" />
-            </h3>
+            <MdEdit />
           </Link>
-
-          <p className="product-description">
-            {shortDescription}
-            {description && description.split(" ").length > 22
-              ? "..."
-              : ""}
-          </p>
-
-          <div className="product-price-section">
-            <span className="price-label">PRICE</span>
-            <div className="product-price">
-              <span className="currency">$</span>
-              {prix}
-            </div>
-          </div>
-
         </div>
-
-        <div className="product-card-footer">
-
-          <Link
-            to={`/products-detaile/${id}`}
-            className="view-product-link"
-          >
-            View details
-          </Link>
-
-          <div className="product-actions">
-
-            <Link
-              to={`/add-product/${id}`}
-              className="product-action edit-action"
-              aria-label="Edit product"
-              title="Edit product"
-            >
-              <MdEdit />
-            </Link>
-
-            <button
-              type="button"
-              className="product-action delete-action"
-              onClick={() => deleteItem(id)}
-              aria-label="Delete product"
-              title="Delete product"
-            >
-              <MdDelete />
-            </button>
-
-          </div>
-        </div>
-
-      </article>
+      </div>
     </div>
   );
 };
 
-export default Product;
+export default Product
+
+
+/////////////////////////////////
+// const AddTask = ({ onAdd }) => {
+//   const [text, setText] = useState("");
+//   const [day, setDay] = useState("");
+//   const [reminder, setReminder] = useState(false);
+  
+//   const onSubmit = (e) => {
+//     e.preventDefault();
+//     if (!text) {
+//       alert("please add atask");
+//       return;
+//     }
+//     onAdd({ text, day, reminder });
+//     // console.log(onAdd);
+//     setText("");
+//     setDay("");
+//     setReminder("");
+//   };
