@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./components/Home";
 import ProductDetail from "./components/ProductDetail";
@@ -14,41 +15,39 @@ function App() {
   const [productsList, setProductsList] = useState(products);
 
   const deleteItem = (id) => {
-    const newProductList = productsList.filter((item) => item.id !== id);
+    const newProductList = productsList.filter(
+      (item) => item.id !== id
+    );
     setProductsList(newProductList);
   };
+
   const createItem = (item) => {
-    setProductsList([ item,...productsList]);
+    setProductsList([item, ...productsList]);
   };
 
   const editItem = (item) => {
     const newProductList = productsList.map((prd) => {
-      if (prd.id == item.id) {
+      if (prd.id === item.id) {
         return item;
       }
       return prd;
     });
-    setProductsList(newProductList);
-   
-  };
-  ////////////////////////////////////////////////////////
-  
-    const Product =  (id) => {
-      const newProductList = productsList.filter((item) => item.id === id);
-      setProductsList(newProductList);
-    };
-   
 
-  /////////////////////////////////////////////////////////
+    setProductsList(newProductList);
+  };
+
   return (
     <BrowserRouter>
       <Navbar />
+
       <Routes>
         <Route path="/" element={<Home />} />
+
         <Route
           path="/add-product"
           element={<CreateEditProduct createItem={createItem} />}
         />
+
         <Route
           path="/add-product/:id"
           element={
@@ -58,10 +57,14 @@ function App() {
             />
           }
         />
+
         <Route
           path="/produits"
           element={
-            <Products productsList={productsList} deleteItem={deleteItem} />
+            <Products
+              productsList={productsList}
+              deleteItem={deleteItem}
+            />
           }
         />
 
